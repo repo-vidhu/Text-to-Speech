@@ -1,0 +1,6 @@
+# Lines starting with # are ignored.
+# Format: Speaker [optional delivery style]: spoken text
+
+Narrator [calm and cinematic]: Long before dawn, the lantern flickered beside the iron gate.
+Arjuna [whispered, curious]: Wait... <short pause> do you hear that faint hum behind the stone?
+Maya [thoughtful]: That is just the wind moving through the outer chamber. Or maybe something older.

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MYAG</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a24;
+      --panel-2: #1f2433;
+      --border: #2c3347;
+      --text: #e8ecf4;
+      --muted: #98a2b8;
+      --accent: #6c8cff;
+      --accent-hover: #839eff;
+      --ok: #38c172;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+    }
+    .badge.ok { color: #7ef0a9; border-color: #245c3c; background: #142c1f; }
+    .badge.warn { color: #fcd34d; border-color: #6b4e16; background: #2c210e; }
+    main {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+      gap: 20px;
+    }
+    @media (max-width: 920px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 550;
+    }
+    .segmented button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 550;
+    }
+    textarea, input[type="text"], select, input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .field { margin-bottom: 14px; }
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .speaker-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1.2fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      width: 100%;
+      padding: 12px;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+    .btn-danger {
+      background: transparent;
+      border-color: #5c2626;
+      color: #f87171;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .status-msg.show { display: block; }
+    .status-msg.err { background: #2c1414; border: 1px solid #6b2626; color: #fca5a5; }
+    .status-msg.ok { background: #142c1f; border: 1px solid #245c3c; color: #86efac; }
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+    .player-card h2, .history-card h2 {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 650;
+    }
+    .now-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .hist-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .hist-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .hist-preview {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 4px 0 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hist-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .hist-actions a {
+      text-decoration: none;
+    }
+    .hidden { display: none !important; }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>MYAG</h1>
+    </div>
+    <div class="badges" id="statusBadges">
+      <span class="badge">Loading status...</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="controls-top">
+        <div class="segmented" id="backendToggle">
+          <button type="button" data-backend="gemini" class="active">Gemini TTS</button>
+          <button type="button" data-backend="cloud">Cloud TTS</button>
+        </div>
+        <div class="segmented" id="modeToggle">
+          <button type="button" data-mode="single" class="active">Single Narrator</button>
+          <button type="button" data-mode="dialogue">Multi-Speaker Dialogue</button>
+        </div>
+      </div>
+
+      <!-- Gemini-only model selector -->
+      <div class="field" id="geminiModelRow">
+        <label for="geminiModel">Gemini TTS Model</label>
+        <select id="geminiModel"></select>
+      </div>
+
+      <!-- SINGLE MODE -->
+      <div id="singlePane">
+        <div class="field">
+          <label for="singleText">Script / Content</label>
+          <textarea id="singleText" placeholder="Paste your script, narration, or story here..."></textarea>
+          <div class="meta-bar">
+            <span id="singleCount">0 chars · 0 words · ~0s</span>
+            <button type="button" class="btn btn-secondary" id="insertSingleSample">Load sample</button>
+          </div>
+        </div>
+
+        <div id="geminiTagBar">
+          <label>Insert Inline Vocal Tag (Gemini TTS)</label>
+          <div class="chips">
+            <button type="button" class="chip" data-tag="<short pause>">&lt;short pause&gt;</button>
+            <button type="button" class="chip" data-tag="<long pause>">&lt;long pause&gt;</button>
+            <button type="button" class="chip" data-tag="<sigh>">&lt;sigh&gt;</button>
+            <button type="button" class="chip" data-tag="<gasp>">&lt;gasp&gt;</button>
+            <button type="button" class="chip" data-tag="<laugh>">&lt;laugh&gt;</button>
+            <button type="button" class="chip" data-tag="<cough>">&lt;cough&gt;</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="singleVoice">Voice</label>
+            <select id="singleVoice"></select>
+          </div>
+          <div class="field" id="singleStyleField">
+            <label for="singleStyle">Delivery Style (optional)</label>
+            <input type="text" id="singleStyle" placeholder="e.g. calm, cinematic documentary narrator" />
+          </div>
+          <div class="field hidden" id="cloudLangField">
+            <label for="cloudLang">Language Code (Cloud TTS)</label>
+            <input type="text" id="cloudLang" value="en-US" placeholder="en-US, en-IN, hi-IN, ml-IN" />
+          </div>
+        </div>
+
+        <div class="hidden" id="cloudOptionsRow">
+          <div class="grid-3">
+            <div class="field">
+              <label for="cloudRate">Speaking Rate (0.25–4.0)</label>
+              <input type="number" id="cloudRate" step="0.05" min="0.25" max="4.0" value="1.0" />
+            </div>
+            <div class="field">
+              <label for="cloudPitch">Pitch (-20 to +20)</label>
+              <input type="number" id="cloudPitch" step="0.5" min="-20" max="20" value="0.0" />
+            </div>
+            <div class="field">
+              <label style="margin-top:24px; display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="cloudSsml" style="width:auto;" /> Treat input as SSML
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIALOGUE MODE -->
+      <div id="dialoguePane" class="hidden">
+        <div class="field">
+          <label for="dialogueScript">Dialogue Script (format: <code>Speaker [optional style]: line</code>)</label>
+          <textarea id="dialogueScript" placeholder="Narrator [calm and cinematic]: Long ago, beneath the silent stone temple...
+Arjuna [curious, whispered]: What lies behind that sealed door?"></textarea>
+          <div class="meta-bar">
+            <span id="dialogueCount">0 turns detected</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-secondary" id="syncSpeakersBtn">Detect speakers</button>
+              <button type="button" class="btn btn-secondary" id="insertDialogueSample">Load sample</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Speaker Cast</label>
+          <div id="speakerList"></div>
+          <button type="button" class="btn btn-secondary" id="addSpeakerBtn">+ Add speaker</button>
+        </div>
+
+        <div class="field">
+          <label for="dialoguePauseMs">Pause Between Turns / Batches (ms)</label>
+          <input type="number" id="dialoguePauseMs" min="0" max="3000" step="50" value="350" />
+        </div>
+      </div>
+
+      <!-- Shared output options -->
+      <div class="grid-2">
+        <div class="field">
+          <label for="outputFormat">Output Format</label>
+          <select id="outputFormat">
+            <option value="wav">WAV (lossless, 24 kHz)</option>
+            <option value="mp3" id="mp3Option">MP3 (requires ffmpeg)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="customOut">Custom Filename (optional)</label>
+          <input type="text" id="customOut" placeholder="e.g. episode_01_intro" />
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="generateBtn">Generate Audio</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+
+    <aside style="display:flex; flex-direction:column; gap:20px;">
+      <section class="card player-card">
+        <h2>Output Player</h2>
+        <div id="nowEmpty" class="hint">Generated audio will appear here for instant playback and download.</div>
+        <div id="nowPlaying" class="hidden">
+          <div id="nowTitle" style="font-weight:600; font-size:0.9rem;"></div>
+          <audio id="audioPlayer" controls></audio>
+          <div class="now-meta" id="nowMeta"></div>
+          <div style="margin-top:10px;">
+            <a id="downloadLink" class="btn btn-secondary" download>Download Audio</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 style="margin:0;">History</h2>
+          <button type="button" class="btn btn-secondary" id="refreshHistoryBtn">Refresh</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="hint">No audio files generated yet.</div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    const state = {
+      backend: "gemini",
+      mode: "single",
+      config: null,
+      speakers: [
+        { name: "Narrator", voice: "Charon", style: "calm and cinematic" },
+        { name: "Arjuna", voice: "Puck", style: "curious" },
+      ],
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showStatus(msg, type = "ok") {
+      const el = $("statusMsg");
+      el.textContent = msg;
+      el.className = `status-msg show ${type}`;
+    }
+
+    function clearStatus() {
+      $("statusMsg").className = "status-msg";
+    }
+
+    function populateVoices() {
+      const sel = $("singleVoice");
+      const voices = state.backend === "gemini"
+        ? state.config.gemini_voices
+        : state.config.cloud_preset_voices;
+      sel.innerHTML = voices.map((v) =>
+        `<option value="${v.id}">${v.id} — ${v.description}</option>`
+      ).join("");
+      if (state.backend === "gemini") {
+        sel.value = "Charon";
+      }
+      renderSpeakers();
+    }
+
+    function voiceOptionsHtml(selected) {
+      const voices = state.backend === "gemini"
+        ? state.config.gemini_voices
+        : state.config.cloud_preset_voices;
+      return voices.map((v) =>
+        `<option value="${v.id}" ${v.id === selected ? "selected" : ""}>${v.id} (${v.description})</option>`
+      ).join("");
+    }
+
+    function renderSpeakers() {
+      const container = $("speakerList");
+      const voices = state.backend === "gemini"
+        ? state.config.gemini_voices
+        : state.config.cloud_preset_voices;
+      container.innerHTML = state.speakers.map((spk, idx) => {
+        if (!voices.some((v) => v.id === spk.voice)) {
+          spk.voice = voices[idx % voices.length].id;
+        }
+        return `
+          <div class="speaker-row">
+            <input type="text" value="${spk.name}" placeholder="Speaker" data-idx="${idx}" data-field="name" />
+            <select data-idx="${idx}" data-field="voice">${voiceOptionsHtml(spk.voice)}</select>
+            <input type="text" value="${spk.style || ""}" placeholder="Default style (Gemini)" data-idx="${idx}" data-field="style" ${state.backend === "cloud" ? "disabled" : ""} />
+            <button type="button" class="btn btn-danger" data-remove="${idx}">×</button>
+          </div>`;
+      }).join("");
+
+      container.querySelectorAll("[data-field]").forEach((el) => {
+        el.addEventListener("input", () => {
+          state.speakers[Number(el.dataset.idx)][el.dataset.field] = el.value;
+        });
+      });
+      container.querySelectorAll("[data-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.speakers.splice(Number(btn.dataset.remove), 1);
+          renderSpeakers();
+        });
+      });
+    }
+
+    function updateBackendUI() {
+      const isGemini = state.backend === "gemini";
+      $("geminiModelRow").classList.toggle("hidden", !isGemini);
+      $("geminiTagBar").classList.toggle("hidden", !isGemini);
+      $("singleStyleField").classList.toggle("hidden", !isGemini);
+      $("cloudLangField").classList.toggle("hidden", isGemini);
+      $("cloudOptionsRow").classList.toggle("hidden", isGemini);
+      populateVoices();
+    }
+
+    function updateModeUI() {
+      const isSingle = state.mode === "single";
+      $("singlePane").classList.toggle("hidden", !isSingle);
+      $("dialoguePane").classList.toggle("hidden", isSingle);
+    }
+
+    function updateCounts() {
+      const text = $("singleText").value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const estSec = Math.round(words / 2.5);
+      $("singleCount").textContent = `${text.length} chars · ${words} words · ~${estSec}s`;
+    }
+
+    async function loadConfig() {
+      const res = await fetch("/api/config");
+      state.config = await res.json();
+      const st = state.config.status;
+      $("statusBadges").innerHTML = [
+        `<span class="badge ${st.gemini.ready ? "ok" : "warn"}">Gemini TTS: ${st.gemini.ready ? "Ready" : (st.gemini.api_key_set ? "SDK missing" : "No API key")}</span>`,
+        `<span class="badge ${st.cloud.ready ? "ok" : "warn"}">Cloud TTS: ${st.cloud.ready ? "SDK Ready" : "SDK missing"}</span>`,
+        `<span class="badge ${st.ffmpeg_available ? "ok" : "warn"}">FFmpeg: ${st.ffmpeg_available ? "Available" : "WAV only"}</span>`,
+      ].join("");
+
+      $("geminiModel").innerHTML = state.config.gemini_models.map((m) =>
+        `<option value="${m.id}">${m.label}</option>`
+      ).join("");
+
+      if (!st.ffmpeg_available) {
+        $("mp3Option").disabled = true;
+      }
+      updateBackendUI();
+      updateModeUI();
+      loadHistory();
+    }
+
+    function setNowPlaying(meta, url) {
+      $("nowEmpty").classList.add("hidden");
+      $("nowPlaying").classList.remove("hidden");
+      $("nowTitle").textContent = meta.file;
+      const player = $("audioPlayer");
+      player.src = url;
+      player.load();
+      $("nowMeta").textContent = `${meta.backend.toUpperCase()} · ${meta.mode} · ${meta.duration_seconds}s · ${(meta.size_bytes / 1024).toFixed(1)} KB`;
+      const dl = $("downloadLink");
+      dl.href = url;
+      dl.download = meta.file;
+    }
+
+    async function loadHistory() {
+      const res = await fetch("/api/history");
+      const data = await res.json();
+      const list = $("historyList");
+      if (!data.items || !data.items.length) {
+        list.innerHTML = `<div class="hint">No audio files generated yet.</div>`;
+        return;
+      }
+      list.innerHTML = data.items.map((item) => `
+        <div class="hist-item">
+          <div class="hist-top">
+            <span>${item.file}</span>
+            <span class="hint">${item.duration_seconds}s · ${item.backend}</span>
+          </div>
+          <div class="hist-preview">${(item.text_preview || "").replace(/</g, "&lt;")}</div>
+          <div class="hist-actions">
+            <button type="button" class="btn btn-secondary" data-play="${item.file}">Play</button>
+            <a class="btn btn-secondary" href="/outputs/${encodeURIComponent(item.file)}" download="${item.file}">Download</a>
+            <button type="button" class="btn btn-danger" data-del="${item.file}">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-play]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = data.items.find((i) => i.file === btn.dataset.play);
+          if (item) {
+            setNowPlaying(item, `/outputs/${encodeURIComponent(item.file)}`);
+            $("audioPlayer").play().catch(() => {});
+          }
+        });
+      });
+      list.querySelectorAll("[data-del]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await fetch(`/api/history/${encodeURIComponent(btn.dataset.del)}`, { method: "DELETE" });
+          loadHistory();
+        });
+      });
+    }
+
+    async function generate() {
+      clearStatus();
+      const btn = $("generateBtn");
+      btn.disabled = true;
+      btn.textContent = "Generating audio...";
+
+      try {
+        let resp;
+        if (state.mode === "single") {
+          const payload = {
+            backend: state.backend,
+            model: $("geminiModel").value,
+            text: $("singleText").value,
+            voice: $("singleVoice").value,
+            style: $("singleStyle").value,
+            language_code: $("cloudLang").value,
+            speaking_rate: Number($("cloudRate").value),
+            pitch: Number($("cloudPitch").value),
+            use_ssml: $("cloudSsml").checked,
+            output_format: $("outputFormat").value,
+            custom_out: $("customOut").value.trim(),
+          };
+          resp = await fetch("/api/generate/single", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        } else {
+          const speakerVoices = {};
+          const speakerStyles = {};
+          state.speakers.forEach((s) => {
+            if (s.name.trim()) {
+              speakerVoices[s.name.trim()] = s.voice;
+              if (s.style && s.style.trim()) speakerStyles[s.name.trim()] = s.style.trim();
+            }
+          });
+          const payload = {
+            backend: state.backend,
+            model: $("geminiModel").value,
+            script: $("dialogueScript").value,
+            speaker_voices: speakerVoices,
+            speaker_styles: speakerStyles,
+            language_code: $("cloudLang").value,
+            speaking_rate: Number($("cloudRate").value),
+            pitch: Number($("cloudPitch").value),
+            pause_ms: Number($("dialoguePauseMs").value),
+            output_format: $("outputFormat").value,
+            custom_out: $("customOut").value.trim(),
+          };
+          resp = await fetch("/api/generate/dialogue", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        }
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || "Audio generation failed.");
+        }
+        setNowPlaying(data.result, data.url);
+        showStatus(`Saved ${data.result.file} (${data.result.duration_seconds}s).`, "ok");
+        $("audioPlayer").play().catch(() => {});
+        loadHistory();
+      } catch (err) {
+        showStatus(err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate Audio";
+      }
+    }
+
+    // Event bindings
+    $("backendToggle").querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        $("backendToggle").querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.backend = b.dataset.backend;
+        updateBackendUI();
+      });
+    });
+
+    $("modeToggle").querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        $("modeToggle").querySelectorAll("button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.mode = b.dataset.mode;
+        updateModeUI();
+      });
+    });
+
+    $("singleText").addEventListener("input", updateCounts);
+
+    document.querySelectorAll(".chip[data-tag]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const ta = $("singleText");
+        const start = ta.selectionStart;
+        const end = ta.selectionEnd;
+        const tag = ` ${chip.dataset.tag} `;
+        ta.value = ta.value.slice(0, start) + tag + ta.value.slice(end);
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = start + tag.length;
+        updateCounts();
+      });
+    });
+
+    $("insertSingleSample").addEventListener("click", () => {
+      $("singleText").value = "Beneath the ancient stone corridors, six vaults were opened to the light of lanterns. <short pause> Only one remained sealed—guarded by silence, carvings of serpents, and centuries of unanswered questions.";
+      $("singleStyle").value = "calm, resonant documentary narrator with measured pacing";
+      updateCounts();
+    });
+
+    $("insertDialogueSample").addEventListener("click", () => {
+      $("dialogueScript").value = [
+        "Narrator [calm and cinematic]: Long before dawn, the lantern flickered beside the iron gate.",
+        "Arjuna [whispered, curious]: Wait... <short pause> do you hear that faint hum behind the stone?",
+        "Maya [thoughtful]: That is just the wind moving through the outer chamber. Or maybe something older.",
+      ].join("\n");
+      $("syncSpeakersBtn").click();
+    });
+
+    $("syncSpeakersBtn").addEventListener("click", async () => {
+      const resp = await fetch("/api/parse-dialogue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ script: $("dialogueScript").value }),
+      });
+      const data = await resp.json();
+      const turns = data.turns || [];
+      $("dialogueCount").textContent = `${turns.length} turn(s) detected`;
+      const voices = state.backend === "gemini"
+        ? state.config.gemini_voices
+        : state.config.cloud_preset_voices;
+      const seen = new Set();
+      const existing = new Map(state.speakers.map((s) => [s.name, s]));
+      const next = [];
+      turns.forEach((t) => {
+        if (!seen.has(t.speaker)) {
+          seen.add(t.speaker);
+          next.push(existing.get(t.speaker) || {
+            name: t.speaker,
+            voice: voices[next.length % voices.length].id,
+            style: t.style || "",
+          });
+        }
+      });
+      if (next.length) {
+        state.speakers = next;
+        renderSpeakers();
+      }
+    });
+
+    $("addSpeakerBtn").addEventListener("click", () => {
+      const voices = state.backend === "gemini"
+        ? state.config.gemini_voices
+        : state.config.cloud_preset_voices;
+      state.speakers.push({
+        name: `Speaker ${state.speakers.length + 1}`,
+        voice: voices[state.speakers.length % voices.length].id,
+        style: "",
+      });
+      renderSpeakers();
+    });
+
+    $("generateBtn").addEventListener("click", generate);
+    $("refreshHistoryBtn").addEventListener("click", loadHistory);
+
+    loadConfig().catch((e) => showStatus(`Failed to load config: ${e.message}`, "err"));
+  </script>
+</body>
+</html>

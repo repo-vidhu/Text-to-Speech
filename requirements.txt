@@ -1,0 +1,6 @@
+# Core (Gemini TTS - works on Free Tier)
+google-genai>=2.25.0
+python-dotenv>=1.0.0
+
+# Optional: Google Cloud Text-to-Speech backend (requires GCP project + billing)
+google-cloud-texttospeech>=2.20.0
